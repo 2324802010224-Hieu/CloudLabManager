@@ -1,0 +1,12 @@
+grafana:
+  enabled: true
+  admin:
+    existingSecret: cloudlab-grafana
+    userKey: admin-user
+    passwordKey: admin-password
+prometheus:
+  prometheusSpec:
+    retention: 7d
+    scrapeInterval: 1m
+    serviceMonitorSelectorNilUsesHelmValues: false
+    podMonitorSelectorNilUsesHelmValues: false

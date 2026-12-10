@@ -1,0 +1,6 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <ProjectReference Include="../CloudLabManager.Domain/CloudLabManager.Domain.csproj" />
+
+  </ItemGroup>
+</Project>

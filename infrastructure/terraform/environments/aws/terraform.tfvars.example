@@ -1,0 +1,8 @@
+region             = "ap-southeast-1"
+zones              = ["ap-southeast-1a", "ap-southeast-1b"]
+kubernetes_version = "1.35"
+operator_role_arn  = "arn:aws:iam::000000000000:role/replace-with-operator-role"
+operator_cidrs     = ["203.0.113.17/32"]
+nodes              = 2
+instance_type      = "m6i.large"
+monthly_budget_usd = 100

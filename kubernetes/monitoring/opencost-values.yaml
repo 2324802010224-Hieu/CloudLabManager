@@ -1,0 +1,11 @@
+opencost:
+  exporter:
+    defaultClusterId: cloudlab
+  prometheus:
+    internal:
+      enabled: true
+      namespaceName: monitoring
+      serviceName: cloudlab-prometheus
+      port: 9090
+  ui:
+    enabled: true

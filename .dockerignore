@@ -1,0 +1,11 @@
+**/bin
+**/obj
+**/node_modules
+**/dist
+**/__pycache__
+.test-output
+.local-tools
+.git
+.env
+**/*.kubeconfig
+**/.terraform

@@ -1,0 +1,33 @@
+# Tiến độ CloudLab Manager
+
+Ngày bắt đầu: 07/12/2026.
+
+| Giai đoạn | Trạng thái |
+|---|---|
+| 1. Phân tích và thiết kế | Đã đọc đề cương Nhóm 18, xác định phạm vi, RQ1–RQ5, mô hình dữ liệu và ranh giới sở hữu |
+| 2. Kubernetes Local | Kind 0.31.0, Kubernetes 1.35, Calico 3.31.3. Đã xác minh Namespace, Pod Ready, RBAC, quota CPU/RAM, Pod Security, cách ly mạng dương/âm và vòng đời PVC/PV với Delete |
+| 3. GitOps và vòng đời | Bộ sinh manifest và CI đã có. Argo CD đã chạy cả vòng đời trên kho Git nội bộ Kind. Kho GitHub và phê duyệt PR thật chờ thông tin tích hợp |
+| 4. Backend | API .NET 10, migration EF Core và PostgreSQL 16 chạy bằng Docker Compose, OpenAPI trả HTTP 200 |
+| 5. Frontend | Website tiếng Việt, ba vai trò, theme sáng/tối và giao diện responsive. Đã kiểm tra trình duyệt với hành trình giảng viên và sinh viên |
+| 6. Terraform và AWS | Đã chạy fmt, init không backend và validate với AWS provider. Hạ tầng và workflow AWS chờ tài khoản nghiên cứu và phê duyệt |
+| 7. Giám sát và chi phí | Prometheus và Grafana trả health, OpenCost Allocation API trả 200 trên Kind. Demo đã xuất XLSX. CUR và đối chiếu AWS chờ dữ liệu thật |
+| 8. Research Analytics | API, biểu đồ theo lượt chạy, thu CSV/JSON và phân tích Python đã có. Kiểm tra phép tính RQ1–RQ5 bằng mẫu tổng hợp trong bộ kiểm thử |
+| 9. Tích hợp và nghiệm thu | Demo và cụm Kind đã qua các bước kiểm tra bên dưới. Nghiệm thu nghiên cứu chính thức cần chạy 18 lượt đối chứng theo cấu hình đã khóa |
+
+## Môi trường
+
+Node 22.23.5 và Python 3.13.12 có sẵn. Đã tải .NET SDK 10.0.200, Kind, Helm và Terraform vào thư mục công cụ local của workspace. Docker Compose đã khởi chạy và qua kiểm thử tích hợp. Trong lần dựng lại cuối, Docker Engine gián đoạn sau lỗi Bus error. Sau khi Docker phục hồi, bản Demo được mở lại bằng image đã build trước đó. Trang đăng nhập trả HTTP 200 và tài khoản giảng viên đã vào được dashboard. Database Demo giữ lại một số lớp kiểm thử. Dùng `docker compose up --build -d` khi cần dựng image từ mã hiện tại. Không chạy AWS apply, destroy hoặc push lên GitHub.
+
+## Kết quả đã chạy
+
+- .NET: 8 ca xUnit qua, gồm đăng nhập, phân quyền, CSV/XLSX, khóa yêu cầu, export, thu hồi theo hạn và retry.
+- Demo HTTP qua Docker Compose: 1, 10, 30 và 50 môi trường; gia hạn qua tài khoản sinh viên và duyệt qua giảng viên; thu hồi Demo đến Retired; chi phí nguồn mô phỏng; báo cáo XLSX/CSV. [Log](.test-output/demo-api-final.log)
+- Playwright: hai hành trình trên Edge, giảng viên quản lý lớp và bài, sinh viên ở kích thước di động và giới hạn quyền. [Ảnh Dashboard](.test-output/dashboard.png)
+- Kind: Argo CD đồng bộ Active, Retiring, Purging và Retired. Đã thử truy cập chéo, truy cập sau thu quyền, mạng cùng/khác Namespace, quota, Pod Security, prune có duyệt và ba lượt refresh chống tái tạo. Ca bổ sung đã gắn PVC, xác minh hạn mức RAM và quan sát PV biến mất. Docker Desktop gián đoạn ở bước refresh cuối của ca bổ sung. [Log vòng đời](.test-output/kind-gitops-verified.log) và [log lưu trữ](.test-output/kind-storage-verified.log)
+- Python: 5 ca renderer và trạng thái Git, 3 ca phép tính RQ1–RQ5 dùng mẫu tổng hợp dành cho kiểm thử.
+- Terraform: `terraform fmt`, `terraform init -backend=false` và `terraform validate` thành công.
+- GitHub Actions: 6 workflow qua actionlint cục bộ.
+
+## Điều kiện nghiệm thu còn lại
+
+Kiểm chứng backend → GitHub PR → Argo CD trên kho được cấp quyền và xác thực trực tiếp qua danh tính OIDC hoặc EKS. Kiểm tra PVC Retain, mất kết nối, State lock và tải 10/30/50 trên cụm dùng cho thực nghiệm. Kiểm chứng kết nối backend đến số liệu giám sát chính thức, đối chiếu AWS CUR và chạy 18 lượt lấy số liệu. Hoàn thiện các điều kiện triển khai theo [Local](docs/LOCAL_SETUP.md) và [AWS](docs/AWS_DEPLOYMENT.md).

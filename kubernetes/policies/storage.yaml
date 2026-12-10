@@ -1,0 +1,31 @@
+apiVersion: admissionregistration.k8s.io/v1
+kind: ValidatingAdmissionPolicy
+metadata:
+  name: cloudlab-storage
+spec:
+  failurePolicy: Fail
+  matchConstraints:
+    namespaceSelector:
+      matchLabels:
+        cloudlab.io/managed: "true"
+    resourceRules:
+      - apiGroups: [""]
+        apiVersions: ["v1"]
+        operations: [CREATE, UPDATE]
+        resources: [persistentvolumeclaims]
+  validations:
+    - expression: "has(object.spec.storageClassName) && object.spec.storageClassName in ['standard', 'gp3']"
+      message: Select a project-approved StorageClass.
+    - expression: >-
+        !has(object.spec.dataSource) && !has(object.spec.dataSourceRef) &&
+        (!request.userInfo.username.startsWith('student-') || !has(object.spec.volumeName) ||
+        (request.operation == 'UPDATE' && has(oldObject.spec.volumeName) && oldObject.spec.volumeName == object.spec.volumeName))
+      message: A student claim must use a fresh volume from the approved provisioner.
+---
+apiVersion: admissionregistration.k8s.io/v1
+kind: ValidatingAdmissionPolicyBinding
+metadata:
+  name: cloudlab-storage
+spec:
+  policyName: cloudlab-storage
+  validationActions: [Deny]

@@ -1,0 +1,30 @@
+name: Runtime checks and experiment evidence
+on:
+  workflow_dispatch:
+    inputs:
+      lab_id:
+        type: string
+        description: LabId for project cluster inventory
+        required: true
+permissions:
+  contents: read
+jobs:
+  inventory:
+    environment: cloudlab-observer
+    runs-on: [self-hosted, cloudlab-observer]
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: Collect evidence from the isolated project cluster
+        env:
+          LAB_ID: ${{ inputs.lab_id }}
+          CLUSTER_CONTEXT: ${{ vars.CLOUDLAB_CLUSTER_CONTEXT }}
+        run: |
+          [[ "$GITHUB_REF" == refs/heads/main ]]
+          python3 scripts/inventory/collect.py --context "$CLUSTER_CONTEXT" --lab-id "$LAB_ID" --output inventory.json
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: cloudlab-observation
+          path: inventory.json
+          retention-days: 7
