@@ -31,7 +31,7 @@ Node 22.23.5 và Python 3.13.12 có sẵn. Đã tải .NET SDK 10.0.200, Kind, H
 ## Chuẩn bị nộp lại ngày 10/12/2026
 
 - Nhập 123 tệp từ ZIP vào commit gốc và gắn tag `ban-nop-1`. Tệp ZIP thiếu lịch sử Git. README ghi cách chạy và phần việc theo đề cương, còn `AI_USE.md` ghi phạm vi dùng Codex và người phụ trách kiểm tra.
-- Kiểm thử cục bộ đã qua với 5 ca Python cho GitOps, 3 ca phân tích nghiên cứu, TypeScript, bản dựng frontend, cấu hình Docker Compose và kiểm tra cú pháp 6 workflow. `.env`, bản dựng, bộ nhớ đệm và bằng chứng kiểm thử cục bộ được Git bỏ qua.
+- Kiểm thử cục bộ đã qua với 8 ca xUnit trên bản dựng Release từ mã đã commit, 5 ca Python cho GitOps, 3 ca phân tích nghiên cứu, TypeScript, bản dựng frontend, cấu hình Docker Compose và kiểm tra cú pháp 6 workflow. `.env`, bản dựng, bộ nhớ đệm và bằng chứng kiểm thử cục bộ được Git bỏ qua.
 - Chạy lại Docker Compose và Playwright cần Docker Engine hoạt động. Sau khi đưa mã lên GitHub, nhóm kiểm tra Actions trên commit đã gộp trước khi gắn `ban-nop-2`. Hai thành viên tự ghi nhận đóng góp và rà soát qua tài khoản của mình.
 
 ## Điều kiện nghiệm thu còn lại
