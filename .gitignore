@@ -3,9 +3,13 @@ obj/
 node_modules/
 dist/
 .env
+.env.*
+!.env.example
 .local-tools/
 .test-output/
 __pycache__/
+*.py[cod]
+.pytest_cache/
 .venv/
 .terraform/
 *.tfstate
@@ -16,3 +20,9 @@ backend.hcl
 results/
 playwright-report/
 test-results/
+*.log
+*.bak
+*.dump
+*.sql.gz
+*.mp4
+*.webm
