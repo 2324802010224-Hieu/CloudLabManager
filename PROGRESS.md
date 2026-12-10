@@ -21,12 +21,18 @@ Node 22.23.5 và Python 3.13.12 có sẵn. Đã tải .NET SDK 10.0.200, Kind, H
 ## Kết quả đã chạy
 
 - .NET: 8 ca xUnit qua, gồm đăng nhập, phân quyền, CSV/XLSX, khóa yêu cầu, export, thu hồi theo hạn và retry.
-- Demo HTTP qua Docker Compose: 1, 10, 30 và 50 môi trường; gia hạn qua tài khoản sinh viên và duyệt qua giảng viên; thu hồi Demo đến Retired; chi phí nguồn mô phỏng; báo cáo XLSX/CSV. [Log](.test-output/demo-api-final.log)
-- Playwright: hai hành trình trên Edge, giảng viên quản lý lớp và bài, sinh viên ở kích thước di động và giới hạn quyền. [Ảnh Dashboard](.test-output/dashboard.png)
-- Kind: Argo CD đồng bộ Active, Retiring, Purging và Retired. Đã thử truy cập chéo, truy cập sau thu quyền, mạng cùng/khác Namespace, quota, Pod Security, prune có duyệt và ba lượt refresh chống tái tạo. Ca bổ sung đã gắn PVC, xác minh hạn mức RAM và quan sát PV biến mất. Docker Desktop gián đoạn ở bước refresh cuối của ca bổ sung. [Log vòng đời](.test-output/kind-gitops-verified.log) và [log lưu trữ](.test-output/kind-storage-verified.log)
+- Demo HTTP qua Docker Compose: 1, 10, 30 và 50 môi trường; gia hạn qua tài khoản sinh viên và duyệt qua giảng viên; thu hồi Demo đến Retired; chi phí nguồn mô phỏng; báo cáo XLSX/CSV. Nhật ký trên máy kiểm thử ở `.test-output/demo-api-final.log`.
+- Playwright: hai hành trình trên Edge, giảng viên quản lý lớp và bài, sinh viên ở kích thước di động và giới hạn quyền. Ảnh trên máy kiểm thử ở `.test-output/dashboard.png`.
+- Kind: Argo CD đồng bộ Active, Retiring, Purging và Retired. Đã thử truy cập chéo, truy cập sau thu quyền, mạng cùng/khác Namespace, quota, Pod Security, prune có duyệt và ba lượt refresh chống tái tạo. Ca bổ sung đã gắn PVC, xác minh hạn mức RAM và quan sát PV biến mất. Docker Desktop gián đoạn ở bước refresh cuối của ca bổ sung. Nhật ký trên máy kiểm thử ở `.test-output/kind-gitops-verified.log` và `.test-output/kind-storage-verified.log`.
 - Python: 5 ca renderer và trạng thái Git, 3 ca phép tính RQ1–RQ5 dùng mẫu tổng hợp dành cho kiểm thử.
 - Terraform: `terraform fmt`, `terraform init -backend=false` và `terraform validate` thành công.
 - GitHub Actions: 6 workflow qua actionlint cục bộ.
+
+## Chuẩn bị nộp lại ngày 10/12/2026
+
+- Nhập 123 tệp từ ZIP vào commit gốc và gắn tag `ban-nop-1`. Tệp ZIP thiếu lịch sử Git. README ghi cách chạy và phần việc theo đề cương, còn `AI_USE.md` ghi phạm vi dùng Codex và người phụ trách kiểm tra.
+- Kiểm thử cục bộ đã qua với 8 ca xUnit trên bản dựng Release từ mã đã commit, 5 ca Python cho GitOps, 3 ca phân tích nghiên cứu, TypeScript, bản dựng frontend, cấu hình Docker Compose và kiểm tra cú pháp 6 workflow. `.env`, bản dựng, bộ nhớ đệm và bằng chứng kiểm thử cục bộ được Git bỏ qua.
+- Chạy lại Docker Compose và Playwright cần Docker Engine hoạt động. Sau khi đưa mã lên GitHub, nhóm kiểm tra Actions trên commit đã gộp trước khi gắn `ban-nop-2`. Hai thành viên tự ghi nhận đóng góp và rà soát qua tài khoản của mình.
 
 ## Điều kiện nghiệm thu còn lại
 
