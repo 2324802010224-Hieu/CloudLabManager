@@ -2,7 +2,7 @@
 
 ## Công cụ và phạm vi
 
-Nhóm dùng OpenAI Codex để rà soát nhận xét của giảng viên, đối chiếu đề cương với mã nguồn và báo cáo, nhập nội dung ZIP vào Git, bổ sung README và quy tắc loại tệp, rồi chạy lại các bộ kiểm thử có sẵn. Các commit chuẩn bị kho do Codex thực hiện ghi tác giả OpenAI Codex.
+Nhóm dùng OpenAI Codex để rà soát nhận xét của giảng viên, đối chiếu đề cương với mã nguồn và báo cáo, nhập nội dung ZIP vào Git, bổ sung README và quy tắc loại tệp, rồi chạy lại các bộ kiểm thử có sẵn. Ngày 18/12/2026, Codex hỗ trợ chỉnh `scripts/testing/kind_gitops.py` để chờ Argo CD xác nhận từng lần refresh, đối chiếu Namespace, PV và đối tượng neo, chạy lại Demo và Kind, đóng gói bằng chứng và soạn bản chỉnh báo cáo cùng tài liệu ôn vấn đáp. Commit do Codex thực hiện ghi tác giả OpenAI Codex.
 
 ## Kiểm tra lại
 
@@ -13,4 +13,4 @@ Nhóm dùng OpenAI Codex để rà soát nhận xét của giảng viên, đối
 
 Bảng ghi người phụ trách rà soát trước khi nộp. Việc xác nhận của từng thành viên thể hiện qua review hoặc commit bằng tài khoản của mình. Các kiểm tra của Codex được ghi trong [PROGRESS.md](PROGRESS.md).
 
-Tài liệu này ghi phần sử dụng Codex quan sát được trong lần chuẩn bị nộp lại. Thành viên bổ sung các công cụ và phần việc AI đã hỗ trợ ở các giai đoạn trước nếu có.
+Tài liệu này ghi các hoạt động có bằng chứng trong lần chuẩn bị nộp lại. Tệp ZIP được nhập theo một snapshot, nên từng thành viên cần xác nhận phần tự viết và phần được AI hỗ trợ ở các giai đoạn trước. Kết quả chạy tự động và phần kiểm tra do sinh viên xác nhận được ghi theo nguồn tương ứng.

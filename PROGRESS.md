@@ -34,6 +34,12 @@ Node 22.23.5 và Python 3.13.12 có sẵn. Đã tải .NET SDK 10.0.200, Kind, H
 - Kiểm thử cục bộ đã qua với 8 ca xUnit trên bản dựng Release từ mã đã commit, 5 ca Python cho GitOps, 3 ca phân tích nghiên cứu, TypeScript, bản dựng frontend, cấu hình Docker Compose và kiểm tra cú pháp 6 workflow. `.env`, bản dựng, bộ nhớ đệm và bằng chứng kiểm thử cục bộ được Git bỏ qua.
 - Chạy lại Docker Compose và Playwright cần Docker Engine hoạt động. Sau khi đưa mã lên GitHub, nhóm kiểm tra Actions trên commit đã gộp trước khi gắn `ban-nop-2`. Hai thành viên tự ghi nhận đóng góp và rà soát qua tài khoản của mình.
 
+## Kiểm tra lại theo nhận xét ngày 18/12/2026
+
+Ngày 18/12/2026, chạy lại ca lưu trữ trên cụm thử nghiệm Kind `cloudlab`. PVC chuyển sang Bound, Argo CD đồng bộ Retiring, truy cập sau thu quyền bị từ chối, hai Namespace được prune sau phê duyệt và PV của chính sách Delete bị xóa. Sau khi đồng bộ Retired, bộ kiểm thử đợi Argo CD xử lý từng hard refresh. Cả ba lần đều xác nhận hai Namespace và PV cũ vắng mặt, ConfigMap neo của lớp vẫn tồn tại. Nhật ký nằm ở `.test-output/kind-storage-20261218.log`.
+
+Cùng ngày, chạy lại luồng HTTP Demo qua Docker Compose trên PostgreSQL với lô 1, 10, 30 và 50, gia hạn, duyệt và thu hồi mô phỏng. Nhật ký nằm ở `.test-output/demo-api-20261218.log`. Bản đối chiếu nộp cùng báo cáo là `Nhom18_CloudLabManager_MinhChung_20261218.zip`.
+
 ## Điều kiện nghiệm thu còn lại
 
 Kiểm chứng backend → GitHub PR → Argo CD trên kho được cấp quyền và xác thực trực tiếp qua danh tính OIDC hoặc EKS. Kiểm tra PVC Retain, mất kết nối, State lock và tải 10/30/50 trên cụm dùng cho thực nghiệm. Kiểm chứng kết nối backend đến số liệu giám sát chính thức, đối chiếu AWS CUR và chạy 18 lượt lấy số liệu. Hoàn thiện các điều kiện triển khai theo [Local](docs/LOCAL_SETUP.md) và [AWS](docs/AWS_DEPLOYMENT.md).
