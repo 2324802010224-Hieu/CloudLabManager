@@ -14,6 +14,7 @@ sys.path.insert(0, str(ROOT / "gitops"))
 from render import anchor, namespace, render
 
 CONTEXT = "kind-cloudlab"
+REFRESH_ANNOTATION = "argocd.argoproj.io/refresh"
 
 
 def run(*args, cwd=None, data=None, check=True):
@@ -130,14 +131,20 @@ def exercise(directory):
         apply(raw)
         kube("-n", "argocd", "annotate", "applicationset", class_id, "argocd.argoproj.io/application-set-refresh=true", "--overwrite")
 
-        def app_synced(sha):
-            code, out = kube("-n", "argocd", "get", "application", app, "-o", "json", check=False)
-            status = json.loads(out).get("status", {}) if code == 0 else {}
-            sync = status.get("sync", {})
-            return sync.get("revision") == sha and sync.get("status") == "Synced"
+        def app_synced(sha, *, refresh_finished=False):
+            code, out = kube("-n", "argocd", "get", "application", app, "-o", "json",
+                             "--request-timeout=12s", check=False)
+            if code:
+                return False
+            application = json.loads(out)
+            sync = application.get("status", {}).get("sync", {})
+            annotations = application.get("metadata", {}).get("annotations", {})
+            return (sync.get("revision") == sha and sync.get("status") == "Synced"
+                    and (not refresh_finished or REFRESH_ANNOTATION not in annotations))
 
         def refresh():
-            kube("-n", "argocd", "annotate", "application", app, "argocd.argoproj.io/refresh=hard", "--overwrite")
+            kube("-n", "argocd", "annotate", "application", app, REFRESH_ANNOTATION + "=hard",
+                 "--overwrite", "--request-timeout=12s")
 
         wait_for("Argo CD synced the Active commit", lambda: app_synced(active_sha))
         first, second = map(namespace, labs)
@@ -206,12 +213,18 @@ def exercise(directory):
             lab["lifecycle"] = "Retired"
         retired_sha = revision("Retired tombstones")
         refresh()
-        wait_for("Argo CD synced Retired; class anchor survives", lambda: app_synced(retired_sha))
-        for _ in range(3):
+        wait_for("Argo CD synced Retired", lambda: app_synced(retired_sha, refresh_finished=True))
+        for cycle in range(1, 4):
             refresh()
-            time.sleep(8)
-            if any(kube("get", "namespace", ns, "--ignore-not-found", "-o", "name")[1].strip() for ns in (first, second)):
-                raise RuntimeError("A retired namespace reappeared")
+            wait_for(f"Argo CD completed hard refresh {cycle}/3 at the Retired revision",
+                     lambda: app_synced(retired_sha, refresh_finished=True))
+            for kind, name in (("namespace", first), ("namespace", second), ("pv", volume)):
+                if kube("get", kind, name, "--ignore-not-found", "-o", "name",
+                        "--request-timeout=12s")[1].strip():
+                    raise RuntimeError(f"{kind} {name} reappeared after refresh {cycle}/3")
+            kube("-n", "cloudlab-system", "get", "configmap", "cloudlab-class-" + class_id,
+                 "--request-timeout=12s")
+            print(f"PASS refresh {cycle}/3: namespaces and PV absent; class anchor present", flush=True)
         print("PASS no namespace recreation across three refreshes", flush=True)
     except Exception:
         print("Test resources retained for diagnosis:", class_id, app, *(namespace(lab) for lab in labs), flush=True)
