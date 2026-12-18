@@ -2,7 +2,7 @@
 
 ## Công cụ và phạm vi
 
-Nhóm dùng OpenAI Codex để rà soát nhận xét của giảng viên, đối chiếu đề cương với mã nguồn và báo cáo, nhập nội dung ZIP vào Git, bổ sung README và quy tắc loại tệp, rồi chạy lại các bộ kiểm thử có sẵn. Ngày 18/12/2026, Codex hỗ trợ chỉnh `scripts/testing/kind_gitops.py` để chờ Argo CD xác nhận từng lần refresh, đối chiếu Namespace, PV và đối tượng neo, chạy lại Demo và Kind, đóng gói bằng chứng và soạn bản chỉnh báo cáo cùng tài liệu ôn vấn đáp. Commit do Codex thực hiện ghi tác giả OpenAI Codex.
+Nhóm dùng OpenAI Codex để rà soát nhận xét của giảng viên, đối chiếu đề cương với mã nguồn và báo cáo, nhập nội dung ZIP vào Git, bổ sung README và quy tắc loại tệp, rồi chạy lại các bộ kiểm thử có sẵn. Ngày 18/12/2026, Codex sửa `scripts/testing/kind_gitops.py` để xác nhận từng lần refresh, cập nhật bản vá ASP.NET theo cảnh báo CI, chạy lại kiểm thử, đóng gói bằng chứng và hỗ trợ chỉnh báo cáo cùng tài liệu vấn đáp. Commit do Codex thực hiện ghi tác giả OpenAI Codex.
 
 ## Kiểm tra lại
 

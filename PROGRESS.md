@@ -40,6 +40,8 @@ Ngày 18/12/2026, chạy lại ca lưu trữ trên cụm thử nghiệm Kind `cl
 
 Cùng ngày, chạy lại luồng HTTP Demo qua Docker Compose trên PostgreSQL với lô 1, 10, 30 và 50, gia hạn, duyệt và thu hồi mô phỏng. Nhật ký nằm ở `.test-output/demo-api-20261218.log`. Bản đối chiếu nộp cùng báo cáo là `Nhom18_CloudLabManager_MinhChung_20261218.zip`.
 
+Application CI của pull request 1 phát hiện cảnh báo NuGet NU1903 ở cả xUnit và bước dựng image API. Cập nhật Microsoft.Extensions.Identity.Core và image chạy ASP.NET lên 10.0.16 theo [bản vá của Microsoft](https://github.com/dotnet/aspnetcore/security/advisories/GHSA-fq9x-gv3c-8fxr). Bản Release qua 8 ca xUnit và image API mới đã dựng thành công cục bộ. CI tiếp tục kiểm tra cảnh báo khi restore.
+
 ## Điều kiện nghiệm thu còn lại
 
 Kiểm chứng backend → GitHub PR → Argo CD trên kho được cấp quyền và xác thực trực tiếp qua danh tính OIDC hoặc EKS. Kiểm tra PVC Retain, mất kết nối, State lock và tải 10/30/50 trên cụm dùng cho thực nghiệm. Kiểm chứng kết nối backend đến số liệu giám sát chính thức, đối chiếu AWS CUR và chạy 18 lượt lấy số liệu. Hoàn thiện các điều kiện triển khai theo [Local](docs/LOCAL_SETUP.md) và [AWS](docs/AWS_DEPLOYMENT.md).
